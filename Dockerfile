@@ -19,6 +19,8 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 
 # Copy application source code and install project
 COPY . /app
+RUN chmod +x /app/start.sh
+
 RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --no-dev
 
@@ -40,6 +42,5 @@ ENV PATH="/app/.venv/bin:$PATH"
 ENV PYTHONUNBUFFERED=1
 
 EXPOSE 8080
-RUN chmod +x /app/start.sh
 # Run Uvicorn directly using virtualenv binary
 CMD ["/app/start.sh"]
