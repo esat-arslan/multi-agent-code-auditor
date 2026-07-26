@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: multi-agent-code-auditor
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false  
+      - key: GEMINI_MODEL
+        value: gemini-3.1-flash-lite
+      - key: PROJECT_NAME
+        value: "Multi-Agent Code Auditor"
+      - key: API_BASE_URL
+        value: "http://127.0.0.1:8000/api/v1"
